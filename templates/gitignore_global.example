@@ -1,0 +1,49 @@
+# Reference global gitignore
+# Copy to ~/.gitignore_global and set:
+#   git config --global core.excludesfile ~/.gitignore_global
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Secrets & local env (keep *.example tracked in repos)
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+
+# Python / AI-ML
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Node / JS
+.npm/
+.pnpm-store/
+.eslintcache
+*.tsbuildinfo
+
+# Editors & IDEs
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & temp
+*.log
+tmp/
+.cache/

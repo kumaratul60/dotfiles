@@ -1,0 +1,32 @@
+# ==============================================================================
+# Reference shell helpers & optional tool hooks (NOT sourced automatically)
+# Copy only the snippets you want into zsh/.zshrc or ~/.zshrc.local
+# ==============================================================================
+
+# --- Dotfiles & Brew maintenance ---
+# alias brewup='"$HOME/projects/dotfiles/brew-update.sh"'
+
+# --- Quick directory & local dev helpers ---
+# mkcd() { mkdir -p "$1" && cd "$1"; }
+# ports() { lsof -iTCP -sTCP:LISTEN -n -P; }
+# serve() { python3 -m http.server "${1:-8000}"; }
+
+# --- Modern CLI aliases (install eza, bat, fd first) ---
+# alias ls='eza --group-directories-first'
+# alias ll='eza -la --git --group-directories-first'
+# alias cat='bat --paging=never'
+# alias find='fd'
+# alias lg='lazygit'
+
+# --- Per-project secrets & env (install direnv first) ---
+# if (( $+commands[direnv] )); then
+#   eval "$(direnv hook zsh)"
+# fi
+
+# --- Unified version manager (alternative to fnm + pyenv; install mise first) ---
+# if (( $+commands[mise] )); then
+#   eval "$(mise activate zsh)"
+# fi
+
+# --- Machine-specific secrets & overrides (untracked, keep API keys here) ---
+# [[ -r ~/.zshrc.local ]] && source ~/.zshrc.local

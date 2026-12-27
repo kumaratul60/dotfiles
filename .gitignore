@@ -1,0 +1,6 @@
+.DS_Store
+*.zwc
+.zcompdump*
+.backups/
+*.local
+*.secret

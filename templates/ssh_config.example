@@ -1,0 +1,22 @@
+# Reference SSH config for macOS
+# Copy to ~/.ssh/config and lock permissions:
+#   chmod 600 ~/.ssh/config
+
+Host *
+	AddKeysToAgent yes
+	UseKeychain yes
+	IdentityFile ~/.ssh/id_ed25519
+	ServerAliveInterval 60
+	ServerAliveCountMax 3
+
+Host github.com
+	HostName github.com
+	User git
+	IdentityFile ~/.ssh/id_ed25519
+	IdentitiesOnly yes
+
+# Example remote GPU / dev server
+# Host devbox
+# 	HostName 100.64.0.10
+# 	User ubuntu
+# 	IdentityFile ~/.ssh/id_ed25519

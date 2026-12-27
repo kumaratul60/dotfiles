@@ -249,7 +249,86 @@ brew install --cask karabiner-elements
 
 ---
 
-## 5. Reference Templates (`templates/`)
+## 5. Keep-Awake (`caffeinate` / `pmset`) & `herdr` Server
+
+### A. Prevent Sleep with `caffeinate`
+
+```zsh
+# Normal (default: prevents idle sleep until Ctrl+C)
+caffeinate
+
+# Prevent idle sleep only (display may still sleep)
+caffeinate -i
+
+# Prevent idle + disk + system sleep (keep background jobs/servers awake; -s applies on AC power)
+caffeinate -ims
+
+# Prevent idle sleep for 1 hour (3600 seconds)
+caffeinate -t 3600
+
+# Combined: prevent idle + disk + system sleep for 1 hour (3600 seconds)
+caffeinate -ims -t 3600
+
+# Keep awake only while a command or process PID is running
+caffeinate -i <command>
+caffeinate -w <pid>
+
+# Run in the background (detached so closing the terminal doesn't stop it)
+nohup caffeinate -ims >/dev/null 2>&1 &
+
+# Inspect running caffeinate processes before stopping
+pgrep -fl caffeinate
+
+# Stop a specific instance by PID, or stop ALL caffeinate processes
+kill <pid>
+pkill caffeinate
+```
+
+| Flag        | Meaning                                                         |
+| :---------- | :-------------------------------------------------------------- |
+| `-d`        | Prevent display from sleeping                                   |
+| `-i`        | Prevent system from idle sleeping                               |
+| `-m`        | Prevent disk from idle sleeping                                 |
+| `-s`        | Prevent system from sleeping (AC power only)                    |
+| `-u`        | Declare user active (turns display on; 5s default without `-t`) |
+| `-t <secs>` | Release assertion after `<secs>` (`3600` = 1h, `7200` = 2h)     |
+| `-w <pid>`  | Release assertion when process `<pid>` exits                    |
+
+### B. Inspect Sleep Assertions (`pmset`)
+
+```zsh
+# Check active sleep-preventing assertions (display, idle, and user-idle locks)
+pmset -g assertions | grep -E "NoDisplaySleep|NoIdleSleep|PreventUserIdle"
+
+# View all active power assertions (full output)
+pmset -g assertions
+
+# View current power/sleep settings
+pmset -g
+```
+
+### C. `herdr` Server Commands
+
+```zsh
+# Stop the running herdr server cleanly via the API socket
+herdr server stop
+
+# Restart herdr from a clean shell (e.g., after upgrading zsh via Homebrew)
+herdr server stop && herdr
+
+# Check local client and running server status
+herdr status server
+
+# Reload config.toml in the running server without restarting
+herdr server reload-config
+
+# Run as a headless server
+herdr server
+```
+
+---
+
+## 6. Reference Templates (`templates/`)
 
 Copy only the parts you want — none are linked by `link.sh`:
 
